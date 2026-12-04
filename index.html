@@ -264,10 +264,66 @@ img{max-width:100%;height:auto}
 @media(max-width:370px){.release-drop-content{grid-template-columns:1fr}.release-drop-cover{width:125px}.release-drop-links a{flex:1 1 40%}}
 </style>
 
+
+<style id="release-popout-styles">
+/* Compact envelope launcher + on-demand release announcement */
+.release-launcher{
+  position:fixed;right:24px;bottom:24px;z-index:10000;display:flex;align-items:center;gap:10px;
+  border:1px solid #9bb59b88;border-radius:16px;padding:12px 15px;background:linear-gradient(135deg,#102016,#172c1d);
+  color:#f5fff5;box-shadow:0 12px 34px #0009;cursor:pointer;font:800 11px Manrope,Arial,sans-serif;
+  transition:transform .2s,box-shadow .2s,border-color .2s
+}
+.release-launcher:hover{transform:translateY(-3px);box-shadow:0 17px 42px #000b;border-color:#d9f3d9}
+.release-launcher:focus-visible{outline:2px solid #d9f3d9;outline-offset:4px}
+.release-envelope{font-size:23px;line-height:1}
+.release-launcher-copy{display:grid;gap:2px;text-align:left}
+.release-launcher-copy strong{font-size:11px;letter-spacing:.5px}
+.release-launcher-copy small{font:9px 'DM Mono',monospace;color:#a9c5ad}
+.release-new-badge{position:absolute;right:-7px;top:-8px;padding:4px 7px;border-radius:999px;background:#e63946;color:#fff;font:900 8px 'DM Mono',monospace;letter-spacing:.5px;border:2px solid #0b130d;box-shadow:0 3px 10px #0008}
+.release-launcher.seen .release-new-badge{display:none}
+.release-popout[hidden]{display:none!important}
+.release-popout{
+  position:fixed;z-index:10002;right:24px;bottom:88px;left:auto;top:auto;
+  width:min(590px,calc(100vw - 32px));max-height:min(78vh,740px);overflow:auto;
+  padding:0;border:1px solid #9bb59b88;border-radius:20px;
+  box-shadow:0 22px 70px #000b,0 0 0 1px #ffffff12;
+  animation:releasePopIn .28s cubic-bezier(.2,.8,.2,1) both
+}
+.release-popout .release-drop-inner{width:100%;padding:22px 22px 20px;position:relative}
+.release-popout .release-drop-kicker{font-size:clamp(23px,3vw,34px);padding-right:34px;margin-bottom:14px}
+.release-popout .release-drop-content{grid-template-columns:112px minmax(0,1fr);gap:15px}
+.release-popout .release-drop-cover{width:112px;border-radius:11px}
+.release-popout .release-popout-close{
+  position:absolute;right:14px;top:13px;width:32px;height:32px;display:grid;place-items:center;
+  border:1px solid #d9f3d977;border-radius:50%;background:#ffffff16;color:#fff;
+  font:24px/1 Arial,sans-serif;cursor:pointer;z-index:2;transition:background .18s,transform .18s
+}
+.release-popout .release-popout-close:hover{background:#ffffff30;transform:rotate(90deg)}
+.release-popout .release-popout-close:focus-visible{outline:2px solid #d9f3d9;outline-offset:3px}
+@keyframes releasePopIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.release-separator{display:none}
+@media(max-width:600px){
+  .release-launcher{right:12px;bottom:12px;padding:10px 12px;border-radius:13px}
+  .release-envelope{font-size:21px}
+  .release-popout{right:10px;bottom:72px;width:calc(100vw - 20px);max-height:76vh;border-radius:16px}
+  .release-popout .release-drop-inner{padding:18px 14px 15px}
+  .release-popout .release-drop-content{grid-template-columns:86px minmax(0,1fr);gap:11px}
+  .release-popout .release-drop-cover{width:86px;border-radius:8px}
+  .release-popout .release-drop-kicker{font-size:clamp(22px,7vw,29px);margin-bottom:12px}
+}
+@media(max-width:370px){.release-popout .release-drop-content{grid-template-columns:1fr}.release-popout .release-drop-cover{width:105px}}
+</style>
+
 </head><body class="general">
 
-<section class="release-drop" aria-label="New release: The End Of The World">
+<button class="release-launcher" id="releaseLauncher" type="button" aria-label="Open new release announcement" aria-controls="releasePopout" aria-expanded="false">
+  <span class="release-envelope" aria-hidden="true">✉</span>
+  <span class="release-launcher-copy"><strong>NEW RELEASE</strong><small>Tap to discover</small></span>
+  <span class="release-new-badge" id="releaseNewBadge">NEW! 1</span>
+</button>
+<section class="release-drop release-popout" id="releasePopout" aria-label="New release: The End Of The World" role="dialog" aria-modal="false" aria-hidden="true" hidden>
   <div class="release-drop-inner">
+    <button class="release-popout-close" id="releasePopoutClose" type="button" aria-label="Close announcement">×</button>
     <div class="release-drop-kicker">NEW OUT NOW!!!!!</div>
     <div class="release-drop-content">
       <img class="release-drop-cover" src="data:image/webp;base64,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" alt="Sienna Spiro — The End Of The World (From Avengers: Doomsday) cover artwork">
@@ -294,9 +350,9 @@ img{max-width:100%;height:auto}
         <div class="release-drop-links">
           <a href="https://music.apple.com/au/song/the-end-of-the-world-from-avengers-doomsday/6838484084" target="_blank" rel="noopener">Apple Music</a>
           <a href="https://open.spotify.com/album/4ysgmf8CDiFnWhqIEMQdbs?si=3fdbfb7015f5411c" target="_blank" rel="noopener">Spotify</a>
-          <a href="https://music.amazon.es/tracks/B0HSQHKZCB/?ref=dm_sh_4RSK2681Hf2OVmvSv25jBryMc" target="_blank" rel="noopener">Amazon Music</a>
-          <a href="https://youtu.be/ItlRNtYGrBQ" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://music.youtube.com/watch?v=ItlRNtYGrBQ&drli=1" target="_blank" rel="noopener">YouTube Music</a>
+          <a href="https://music.amazon.com/tracks/B0HSQPM5GB" target="_blank" rel="noopener">Amazon Music</a>
+          <a href="https://www.youtube.com/watch?v=_e2zsZGYQ_g" target="_blank" rel="noopener">Official Music Video</a>
+          <a href="https://music.youtube.com/watch?v=_e2zsZGYQ_g" target="_blank" rel="noopener">YouTube Music</a>
           <a href="https://link.deezer.com/s/358wTRgP2xdCYepgpR5MP" target="_blank" rel="noopener">Deezer</a>
           <a href="https://tidal.com/album/the-end-of-the-world-from-avengers-doomsday/582802781" target="_blank" rel="noopener">TIDAL</a>
           <a href="https://soundcloud.com/siennaspiro/the-end-of-the-world-from?si=3a46444771274c80b918b084c1626af9&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" rel="noopener">SoundCloud</a>
@@ -572,6 +628,43 @@ document.querySelector('#year').textContent=new Date().getFullYear();draw('gener
     }
   });
   update();
+})();
+</script>
+
+
+<script id="release-popout-dismiss">
+(()=> {
+  const popup=document.getElementById('releasePopout');
+  const launcher=document.getElementById('releaseLauncher');
+  const close=document.getElementById('releasePopoutClose');
+  const badge=document.getElementById('releaseNewBadge');
+  if(!popup||!launcher||!close)return;
+  let seen=false;
+  const openPopup=()=>{
+    popup.hidden=false;
+    popup.setAttribute('aria-hidden','false');
+    launcher.setAttribute('aria-expanded','true');
+    close.focus();
+  };
+  const closePopup=()=>{
+    popup.hidden=true;
+    popup.setAttribute('aria-hidden','true');
+    launcher.setAttribute('aria-expanded','false');
+    if(!seen){
+      seen=true;
+      launcher.classList.add('seen');
+      if(badge)badge.remove();
+    }
+    launcher.focus();
+  };
+  launcher.addEventListener('click',()=>{
+    if(popup.hidden)openPopup();
+    else closePopup();
+  });
+  close.addEventListener('click',closePopup);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!popup.hidden)closePopup();
+  });
 })();
 </script>
 
